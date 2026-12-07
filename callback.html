@@ -2,5 +2,9 @@
 <h1>Sign-in complete</h1>
 <p>Copy the full address of this page (from the browser address bar) and paste it back into Scroll &amp; Stage Publisher.</p>
 <p id="s"></p>
-<script>var p=new URLSearchParams(location.search);document.getElementById('s').textContent=p.get('error')?('Error: '+p.get('error')+' '+(p.get('error_description')||'')):(p.get('code')?'Authorization code received.':'No code in this address.');</script>
+<textarea id="u" readonly rows="4" style="width:100%;font-family:monospace;font-size:13px"></textarea>
+<p><button id="c" style="font-size:16px;padding:8px 18px">Copy</button> <span id="ok"></span></p>
+<script>var p=new URLSearchParams(location.search);document.getElementById('s').textContent=p.get('error')?('Error: '+p.get('error')+' '+(p.get('error_description')||'')):(p.get('code')?'Authorization code received.':'No code in this address.');
+var u=document.getElementById('u');u.value=location.href;
+document.getElementById('c').onclick=function(){u.select();(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(function(){document.getElementById('ok').textContent='Copied ✓'},function(){document.execCommand('copy');document.getElementById('ok').textContent='Copied ✓'})};</script>
 <footer><a href="index.html">Home</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></footer></body></html>
